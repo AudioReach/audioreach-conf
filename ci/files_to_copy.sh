@@ -8,3 +8,4 @@ cd ..
 
 # copy the build artifacts to a temporary directory
 cp -R build/etc/* /tmp/rootfs/etc/
+
