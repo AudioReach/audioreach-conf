@@ -9,3 +9,6 @@ config_acdbdata = acdbdata/acdb_cal.acdb\
 
 config_acdbdatadir = $(sysconfdir)/acdbdata/NORD_RIDE/
 config_acdbdata_DATA = $(config_acdbdata)
+
+config_acdbdata_rrddir = $(sysconfdir)/acdbdata/NORD_RRD/
+config_acdbdata_rrd_DATA = $(config_acdbdata)
