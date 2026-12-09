@@ -50,7 +50,8 @@ AC_CONFIG_FILES([ \
     HAWI/Makefile \
     MAILI/Makefile \
     arduino_monza/Makefile \
-    talos_lyra/Makefile
+    talos_lyra/Makefile \
+    ELIZA/Makefile ELIZA/config.pc
     ])
 
 AC_OUTPUT
