@@ -35,6 +35,7 @@ AC_SUBST([LT_VERSION_NUMBER], LT_MAJOR:LT_MINOR:LT_PATCH)
 AC_CONFIG_FILES([ \
     qcm6490/Makefile qcm6490/config.pc \
     qcs615/Makefile  qcs615/config.pc  \
+    qcs6490_rubikpi3/Makefile          \
     qcs8275/Makefile qcs8275/config.pc \
     qcs8300/Makefile qcs8300/config.pc \
     qcs9100/Makefile qcs9100/config.pc \
