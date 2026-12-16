@@ -170,6 +170,7 @@ enum Key_Values_DeviceTX {
     DUMMY_TX        = 0xA3000010,   /**< @h2xmle_name {Dummy_Tx}*/
     SPEAKERMIC_TDM  = 0xA3000011,   /**< @h2xmle_name {Speakermic_TDM} @h2xmle_description {Speaker mic device for TDM Backend.}*/
     SPEAKERMIC_I2S  = 0xA3000012,   /**< @h2xmle_name {Speakermic_I2S} @h2xmle_description {Speaker mic device for I2S Backend.}*/
+    HDMI_TX         = 0xA3000013,   /**< @h2xmle_name {HDMI_Tx} @h2xmle_description {HDMI input device for I2S backend.}*/
     HFP_TX          = 0xA3000015,   /**< @h2xmle_name {HFP_TX} @h2xmle_description {two pairs of SCO links are needed, so need to add HFP TX}*/
 };
 
