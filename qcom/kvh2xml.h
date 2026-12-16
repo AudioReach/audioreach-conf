@@ -582,6 +582,8 @@ enum Key_Values_Stream_MuxDemux {
     TAG_VALUE_MUX_DEMUX_CONFIG_UPLINK_DOWNLINK_STEREO   = 4,    /**< @h2xmle_name {UL_DL_Stereo}*/
     TAG_VALUE_MUX_DEMUX_CONFIG_VOICE                    = 5,    /**< @h2xmle_name {Mux_Demux_Voice_Connection}*/
     TAG_VALUE_MUX_DEMUX_CONFIG_VOIP                     = 6,    /**< @h2xmle_name {Mux_Demux_VoIP_Connection}*/
+    TAG_VALUE_MUX_DEMUX_CONFIG_ASR_RAW_MIC              = 7,    /**< @h2xmle_name {ASR_RawMic_Mono}*/
+    TAG_VALUE_MUX_DEMUX_CONFIG_ASR_ICCR                 = 8,    /**< @h2xmle_name {ASR_ICCR_Mono}*/
 };
 
 /**
