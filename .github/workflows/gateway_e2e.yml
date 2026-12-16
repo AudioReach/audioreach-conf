@@ -1,0 +1,85 @@
+---
+name: gateway_e2e
+
+# TEST ONLY: build, upload and LAVA test of one target in a single run, using
+# the audioreach-workflows test-gateway branch. Not for merge.
+on:
+  push:
+    branches: [test-gateway]
+
+permissions:
+  contents: read
+
+jobs:
+  load_parameters:
+    uses: AudioReach/audioreach-workflows/.github/workflows/loading.yml@test-gateway
+    with:
+      event_name: workflow_dispatch
+      pr_ref: ''
+      pr_repo: ''
+      base_ref: master
+
+  build:
+    needs: load_parameters
+    uses: AudioReach/audioreach-workflows/.github/workflows/build.yml@test-gateway
+    secrets: inherit
+    with:
+      build_matrix: ${{ needs.load_parameters.outputs.build_matrix }}
+      event_name: workflow_dispatch
+      pr_ref: ''
+      pr_repo: ''
+
+  process_image:
+    needs: [load_parameters, build]
+    uses: AudioReach/audioreach-workflows/.github/workflows/process_image.yml@test-gateway
+    secrets: inherit
+    with:
+      event_name: workflow_dispatch
+      build_matrix: ${{ needs.load_parameters.outputs.build_matrix }}
+      pr_ref: ''
+      pr_repo: ''
+
+  prepare_urls:
+    needs: [load_parameters, process_image]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      build_urls: ${{ steps.read_url.outputs.build_urls }}
+    steps:
+      - name: Download URL artifacts of this run
+        uses: actions/download-artifact@v4
+        with:
+          pattern: presigned_url_*.txt
+          path: presigned_urls
+          merge-multiple: true
+
+      - name: Read URLs
+        id: read_url
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require('fs')
+            const urls = {}
+            for (const entry of fs.readdirSync('presigned_urls')) {
+              urls[entry] = fs.readFileSync(`presigned_urls/${entry}`, 'utf8').trim()
+              // only the host and path, the presigned query is a credential
+              console.log(`Loaded ${entry}: ${urls[entry].split('?')[0]}`)
+            }
+            if (!Object.keys(urls).length) throw new Error('No URL files found')
+            core.setOutput('build_urls', JSON.stringify(urls))
+
+  trigger_lava:
+    needs: [load_parameters, prepare_urls]
+    permissions:
+      contents: read
+      actions: read
+      checks: write
+      pull-requests: write
+      statuses: write
+    uses: AudioReach/audioreach-workflows/.github/workflows/test.yml@test-gateway
+    secrets: inherit
+    with:
+      build_matrix: ${{ needs.load_parameters.outputs.build_matrix }}
+      build_urls: ${{ needs.prepare_urls.outputs.build_urls }}
