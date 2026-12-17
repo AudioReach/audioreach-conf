@@ -26,3 +26,5 @@ for instructions to use audioreach-conf on OpenEmbedded system.
 
 ## License
 audioreach-conf is licensed under the BSD-3-Clause. Check out the [LICENSE](LICENSE) for more details.
+
+<!-- TEST ONLY: exercises the artifacts gateway flow, do not merge -->
