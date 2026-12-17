@@ -201,6 +201,7 @@ enum Key_DeviceTX {
      CPS_TX          = 0xA300000E, /**< @h2xmle_name {CPS_TX} */
      CPS2_TX         = 0xA300000F, /**< @h2xmle_name {CPS2_TX} */
      DUMMY_TX        = 0xA3000010, /**< @h2xmle_name {Dummy_Tx}*/
+     HDMI_TX         = 0xA3000013, /**< @h2xmle_name {HDMI_Tx} @h2xmle_description {HDMI input device for I2S backend.}*/
 };
 
 /**

@@ -170,6 +170,7 @@ enum Key_Values_DeviceTX {
     DUMMY_TX        = 0xA3000010,   /**< @h2xmle_name {Dummy_Tx}*/
     SPEAKERMIC_TDM  = 0xA3000011,   /**< @h2xmle_name {Speakermic_TDM} @h2xmle_description {Speaker mic device for TDM Backend.}*/
     SPEAKERMIC_I2S  = 0xA3000012,   /**< @h2xmle_name {Speakermic_I2S} @h2xmle_description {Speaker mic device for I2S Backend.}*/
+    HDMI_TX         = 0xA3000013,   /**< @h2xmle_name {HDMI_Tx} @h2xmle_description {HDMI input device for I2S backend.}*/
     HFP_TX          = 0xA3000015,   /**< @h2xmle_name {HFP_TX} @h2xmle_description {two pairs of SCO links are needed, so need to add HFP TX}*/
 };
 
@@ -581,6 +582,10 @@ enum Key_Values_Stream_MuxDemux {
     TAG_VALUE_MUX_DEMUX_CONFIG_UPLINK_DOWNLINK_STEREO   = 4,    /**< @h2xmle_name {UL_DL_Stereo}*/
     TAG_VALUE_MUX_DEMUX_CONFIG_VOICE                    = 5,    /**< @h2xmle_name {Mux_Demux_Voice_Connection}*/
     TAG_VALUE_MUX_DEMUX_CONFIG_VOIP                     = 6,    /**< @h2xmle_name {Mux_Demux_VoIP_Connection}*/
+    TAG_VALUE_MUX_DEMUX_CONFIG_ASR_RAW_MIC              = 7,    /**< @h2xmle_name {ASR_RawMic_Mono}*/
+    TAG_VALUE_MUX_DEMUX_CONFIG_ASR_ICCR                 = 8,    /**< @h2xmle_name {ASR_ICCR_Mono}*/
+    TAG_VALUE_MUX_DEMUX_CONFIG_HIST_CAP_RAW_MIC         = 9,    /**< @h2xmle_name {HIST_CAP_RawMic_Mono}*/
+    TAG_VALUE_MUX_DEMUX_CONFIG_HIST_CAP_ICCR            = 10,   /**< @h2xmle_name {HIST_CAP_ICCR_Mono}*/
 };
 
 /**
