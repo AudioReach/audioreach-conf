@@ -11,14 +11,12 @@ AC_INIT([audioreach-conf],1.0.0)
 AM_INIT_AUTOMAKE([-Wall -Werror foreign subdir-objects])
 # defines some macros variable to be included by source
 AC_CONFIG_HEADERS([config.h])
-AC_CONFIG_MACRO_DIR([m4])
 
 # Checks for programs.
 AC_PROG_CC
 AM_PROG_CC_C_O
 AC_PROG_CXX
 LT_INIT
-AC_PROG_LIBTOOL
 AC_PROG_AWK
 AC_PROG_CPP
 AC_PROG_INSTALL
