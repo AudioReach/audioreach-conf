@@ -7,11 +7,12 @@ on:
   push:
     branches: [test-gateway]
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   load_parameters:
+    permissions:
+      contents: read
     uses: AudioReach/audioreach-workflows/.github/workflows/loading.yml@test-gateway
     with:
       event_name: workflow_dispatch
@@ -20,9 +21,10 @@ jobs:
       base_ref: master
 
   build:
+    permissions:
+      contents: read
     needs: load_parameters
     uses: AudioReach/audioreach-workflows/.github/workflows/build.yml@test-gateway
-    secrets: inherit
     with:
       build_matrix: ${{ needs.load_parameters.outputs.build_matrix }}
       event_name: workflow_dispatch
@@ -30,9 +32,10 @@ jobs:
       pr_repo: ''
 
   process_image:
+    permissions:
+      contents: read
     needs: [load_parameters, build]
     uses: AudioReach/audioreach-workflows/.github/workflows/process_image.yml@test-gateway
-    secrets: inherit
     with:
       event_name: workflow_dispatch
       build_matrix: ${{ needs.load_parameters.outputs.build_matrix }}
