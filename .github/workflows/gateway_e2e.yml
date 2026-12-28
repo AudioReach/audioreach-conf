@@ -49,7 +49,7 @@ jobs:
       build_urls: ${{ steps.read_url.outputs.build_urls }}
     steps:
       - name: Download URL artifacts of this run
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: presigned_url_*.txt
           path: presigned_urls
@@ -57,7 +57,7 @@ jobs:
 
       - name: Read URLs
         id: read_url
-        uses: actions/github-script@v8
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
           script: |
             const fs = require('fs')
@@ -89,7 +89,8 @@ jobs:
       pull-requests: write
       statuses: write
     uses: AudioReach/audioreach-workflows/.github/workflows/test.yml@test-gateway
-    secrets: inherit
+    secrets:
+      LAVATOKEN: ${{ secrets.LAVATOKEN }}
     with:
       build_matrix: ${{ needs.load_parameters.outputs.build_matrix }}
       build_urls: ${{ needs.prepare_urls.outputs.build_urls }}
